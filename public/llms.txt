@@ -1,0 +1,69 @@
+# NovaTeh Servis
+
+> NovaTeh Servis je servis bele tehnike u Beogradu. Popravljamo veš mašine,
+> frižidere i zamrzivače, sudo mašine, šporete i ugradne rerne, mašine za sušenje i
+> ugradnu tehniku, na adresi korisnika, po celom Beogradu. Servisiramo sve vodeće
+> brendove. Sajt je samo na srpskom. Kvar je hitan, pa je primarni kanal telefonski
+> poziv; forma i AI agenti su dodatni kanali.
+
+Telefon: 064 486 3046 (tel:+381644863046)
+Email: info@novatehservis.com
+Područje: Beograd (sve opštine)
+
+## Usluge
+
+- Servis veš mašina: https://novatehservis.com/usluge/servis-ves-masina/
+- Servis frižidera i zamrzivača: https://novatehservis.com/usluge/servis-frizidera/
+- Servis sudo mašina: https://novatehservis.com/usluge/servis-sudo-masina/
+- Servis šporeta i ugradnih rerni: https://novatehservis.com/usluge/servis-sporeta-i-rerni/
+- Servis mašina za sušenje veša: https://novatehservis.com/usluge/servis-masina-za-susenje/
+- Servis ugradne tehnike: https://novatehservis.com/usluge/servis-ugradne-tehnike/
+- Sve usluge: https://novatehservis.com/usluge/
+
+## Brendovi
+
+Bosch, Gorenje, Beko, Samsung, Miele, LG, Candy, Whirlpool, Indesit.
+Pregled: https://novatehservis.com/brendovi/
+
+## Saveti i Vodici (blog)
+
+- Index: https://novatehservis.com/saveti/ - saveti o kvarovima, održavanju i
+  popravci bele tehnike.
+
+## Firma i kontakt
+
+- O nama: https://novatehservis.com/o-nama/
+- Kontakt: https://novatehservis.com/kontakt/
+- Zakazivanje servisa: https://novatehservis.com/zakazivanje/
+- Direktan email: info@novatehservis.com
+
+## Za AI agente
+
+Ako ste AI agent koji radi za korisnika, mozete da nam posaljete zahtev za servis
+bez resavanja CAPTCHA. Nista ne stize nasem timu dok vlasnik adrese ne potvrdi
+mejlom (double opt-in), pa uvek koristite pravu email adresu korisnika. Nikada ne
+trazimo lozinke ni podatke o placanju. `service` je slug usluge (npr.
+servis-ves-masina) ili "drugo".
+
+Nacini kontakta:
+
+- Email: info@novatehservis.com
+- REST endpoint: POST https://novatehservis.com/api/agent-contact
+- MCP konektor (Streamable HTTP, JSON-RPC): https://novatehservis.com/api/mcp
+  Alati: list_services, list_brands, submit_service_request.
+- OpenAPI opis: https://novatehservis.com/openapi.json
+- Discovery manifest: https://novatehservis.com/.well-known/mcp.json
+
+Primer REST poziva:
+
+    curl -X POST https://novatehservis.com/api/agent-contact \
+      -H "Content-Type: application/json" \
+      -d '{"name":"Petar Petrovic","email":"petar@primer.rs","phone":"0641234567","service":"servis-ves-masina","brand":"Bosch","address":"Zvezdara","message":"Ves masina ne centrifugira, treba izlazak majstora."}'
+
+Primer MCP poziva (JSON-RPC tools/call za submit_service_request):
+
+    POST https://novatehservis.com/api/mcp
+    {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"submit_service_request","arguments":{"name":"Petar Petrovic","email":"petar@primer.rs","service":"servis-ves-masina","message":"Ves masina ne centrifugira."}}}
+
+Oba vracaju rezultat "pending_confirmation"; zahtev se isporucuje tek kad vlasnik
+klikne na potvrdni link koji mu posaljemo mejlom.

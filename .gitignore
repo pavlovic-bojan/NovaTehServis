@@ -1,0 +1,44 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js
+/.next/
+/out/
+
+# Cloudflare / OpenNext
+/.open-next/
+/.wrangler/
+cloudflare-env.d.ts
+
+# Generated at build time (blog data)
+/lib/generated/
+
+# Production build
+/build
+
+# Environment / secrets
+.env
+.env*.local
+.env.production
+.env.development
+.dev.vars
+
+# Local Claude settings (machine-local permission cache)
+/.claude/settings.local.json
+
+# Logs
+/logs
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.idea/
+*.pem
+
+# Misc
+.vercel
+*.tsbuildinfo
+next-env.d.ts

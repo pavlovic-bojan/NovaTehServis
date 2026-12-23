@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  NovaTeh Servis dizajn sistem.
+  Baza: navy (ink). Jedan akcenat: brand plava (CTA, aktivna stanja).
+  Dark mode je default. PLACEHOLDER paleta dok ne stigne logo - menja se na jednom
+  mestu (brand-* i ink-* skale ispod). Vrednosti su iz audita (navy #0f2a43, plava
+  #2563eb) i lako se zamenjuju bojama iz logoa.
+*/
+@theme {
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  /* Ink (navy) baza */
+  --color-ink-50: #eef2f7;
+  --color-ink-100: #d8e1ec;
+  --color-ink-200: #b1c3d8;
+  --color-ink-300: #8aa1bd;
+  --color-ink-400: #5c789a;
+  --color-ink-500: #3d5878;
+  --color-ink-600: #294058;
+  --color-ink-700: #1b2d42;
+  --color-ink-800: #122233;
+  --color-ink-900: #0d1826;
+  --color-ink-950: #070f1a;
+
+  /* Brand plava akcenat */
+  --color-brand-300: #7cb0f8;
+  --color-brand-400: #4f90f3;
+  --color-brand-500: #2563eb;
+  --color-brand-600: #1d4fd0;
+  --color-brand-700: #1a40a8;
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+/* Tema tokeni (semanticki), light + dark. Svaki surface ima -foreground. */
+:root {
+  --background: #ffffff;
+  --foreground: #0f2a43;
+  --surface: #ffffff;
+  --surface-muted: #f5f7fa;
+  --border: #e2e8f0;
+  --primary: var(--color-brand-500);
+  --primary-foreground: #ffffff;
+  --accent: var(--color-brand-500);
+  --accent-foreground: #ffffff;
+  --link: var(--color-brand-600);
+  --muted-foreground: #51607a;
+  --ring: var(--color-brand-500);
+}
+
+.dark {
+  --background: var(--color-ink-900);
+  --foreground: #e7ecf3;
+  --surface: var(--color-ink-800);
+  --surface-muted: var(--color-ink-700);
+  --border: #22324a;
+  --primary: var(--color-brand-500);
+  --primary-foreground: #ffffff;
+  --accent: var(--color-brand-400);
+  --accent-foreground: #0d1826;
+  --link: var(--color-brand-300);
+  --muted-foreground: #9aa7ba;
+  --ring: var(--color-brand-400);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-link: var(--link);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-ring: var(--ring);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Vidljiv focus ring na svakom interaktivnom elementu. */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Manje pokreta za one koji to traze. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Blog tipografija ("Saveti i Vodici") */
+.prose-nt {
+  line-height: 1.75;
+}
+.prose-nt h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+}
+.prose-nt h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-nt p {
+  margin-bottom: 1.1rem;
+}
+.prose-nt ul,
+.prose-nt ol {
+  margin: 0 0 1.1rem 1.25rem;
+  list-style: disc;
+}
+.prose-nt ol {
+  list-style: decimal;
+}
+.prose-nt li {
+  margin-bottom: 0.4rem;
+}
+.prose-nt a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-nt table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+.prose-nt th,
+.prose-nt td {
+  border: 1px solid var(--border);
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+}
+.prose-nt th {
+  background: var(--surface-muted);
+  font-weight: 700;
+}
+.prose-nt strong {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+/* Mobilni hero: suptilan plavi odsjaj preko teme. */
+.hero-glow-mobile {
+  background: radial-gradient(90% 60% at 82% 0%, rgba(37, 99, 235, 0.16), transparent 62%);
+}

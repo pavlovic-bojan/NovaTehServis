@@ -1,0 +1,16 @@
+{
+  "name": "NovaTeh Servis",
+  "description": "Servis bele tehnike u Beogradu. Alati za AI agente: pregled usluga i brendova, i zahtev za servis koji se isporucuje tek posle potvrde vlasnika mejlom (double opt-in).",
+  "mcp": {
+    "endpoint": "https://novatehservis.com/api/mcp",
+    "transport": "streamable-http",
+    "authentication": "none",
+    "tools": ["list_services", "list_brands", "submit_service_request"]
+  },
+  "contact": {
+    "email": "info@novatehservis.com",
+    "rest": "https://novatehservis.com/api/agent-contact",
+    "openapi": "https://novatehservis.com/openapi.json",
+    "note": "Zahtevi se isporucuju tek posle potvrde vlasnika mejlom. Nikad se ne traze lozinke ni placanje."
+  }
+}

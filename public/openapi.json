@@ -1,0 +1,74 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "NovaTeh Servis Agent Contact API",
+    "version": "1.0.0",
+    "description": "Omogucava AI agentu da u ime vlasnika posalje zahtev za servis bele tehnike ka NovaTeh Servisu. Zahtev se ne isporucuje dok ga vlasnik ne potvrdi mejlom (double opt-in). Nikada se ne traze lozinke ni podaci o placanju."
+  },
+  "servers": [{ "url": "https://novatehservis.com" }],
+  "paths": {
+    "/api/agent-contact": {
+      "post": {
+        "operationId": "submitServiceRequest",
+        "summary": "Posalji zahtev za servis u ime vlasnika",
+        "description": "Salje potvrdni mejl na navedenu adresu vlasnika. NovaTeh Servis prima zahtev tek kad vlasnik klikne na potvrdni link.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ServiceRequest" }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Potvrdni mejl poslat vlasniku; ceka se potvrda.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "example": "pending_confirmation" },
+                    "message": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Validacija nije prosla ili neispravan JSON." },
+          "429": { "description": "Previse zahteva za ovu adresu; sacekajte pre ponovnog slanja." },
+          "503": { "description": "Agent contact nije podesen na ovom deploy-u." }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ServiceRequest": {
+        "type": "object",
+        "required": ["name", "email", "service", "message"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2, "maxLength": 120, "description": "Ime osobe koju agent predstavlja." },
+          "email": { "type": "string", "format": "email", "description": "Email vlasnika. Potvrdni link se salje ovde." },
+          "phone": { "type": "string", "description": "Telefon za dogovor servisa (preporuceno)." },
+          "service": {
+            "type": "string",
+            "enum": [
+              "servis-ves-masina",
+              "servis-frizidera",
+              "servis-sudo-masina",
+              "servis-sporeta-i-rerni",
+              "servis-masina-za-susenje",
+              "servis-ugradne-tehnike",
+              "drugo"
+            ],
+            "description": "Uredjaj/usluga (slug) ili 'drugo'."
+          },
+          "brand": { "type": "string", "maxLength": 80, "description": "Brend uređaja (opciono)." },
+          "address": { "type": "string", "maxLength": 200, "description": "Adresa / opstina u Beogradu (opciono)." },
+          "message": { "type": "string", "minLength": 10, "maxLength": 4000, "description": "Opis kvara, obicnim jezikom." }
+        }
+      }
+    }
+  }
+}

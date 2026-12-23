@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaTeh Servis - SEO i poslovni audit</title>
+<style>
+  :root{
+    --navy:#0f2a43;
+    --navy2:#17405f;
+    --blue:#2563eb;
+    --ink:#1b2733;
+    --muted:#5b6b7a;
+    --line:#e3e8ee;
+    --bg:#f5f7fa;
+    --card:#ffffff;
+    --green:#15803d;
+    --greenbg:#e7f5ec;
+    --amber:#b45309;
+    --amberbg:#fdf3e3;
+    --red:#b91c1c;
+    --redbg:#fbeaea;
+    --shadow:0 1px 2px rgba(16,40,64,.06),0 6px 20px rgba(16,40,64,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.62;font-size:16px;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  header.top{
+    background:linear-gradient(135deg,var(--navy),var(--navy2));
+    color:#fff;padding:54px 0 46px;
+  }
+  header.top .wrap{max-width:1040px}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700;color:#9fc0e6;margin:0 0 10px}
+  header.top h1{margin:0 0 8px;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+  header.top p.sub{margin:0;color:#cfe0f2;font-size:17px}
+  .metabar{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:14px;color:#dbe8f6}
+  .metabar b{color:#fff;font-weight:600}
+  main{padding:34px 0 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px;margin:0 0 22px;box-shadow:var(--shadow)}
+  h2{font-size:23px;margin:0 0 4px;color:var(--navy);letter-spacing:-.01em}
+  h2 .num{color:var(--blue);font-weight:800;margin-right:8px}
+  h3{font-size:17px;margin:22px 0 8px;color:var(--navy2)}
+  .lead{color:var(--muted);margin:2px 0 18px;font-size:15px}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:5px 0}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{background:#eef2f7;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;font-family:"SFMono-Regular",Consolas,Menlo,monospace;color:#334}
+  .grade{display:inline-flex;align-items:baseline;gap:6px;font-weight:800}
+  /* Table of contents */
+  nav.toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:22px;box-shadow:var(--shadow)}
+  nav.toc h4{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  nav.toc ol{columns:2;column-gap:30px;margin:0;padding-left:18px;font-size:14px}
+  nav.toc li{margin:4px 0}
+  /* Scorecards */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 4px}
+  .kpi{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfcfe;text-align:center}
+  .kpi .v{font-size:26px;font-weight:800;color:var(--navy);line-height:1}
+  .kpi .l{font-size:12.5px;color:var(--muted);margin-top:7px}
+  .scoretable{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:14.5px}
+  .scoretable th,.scoretable td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .scoretable th{background:#f3f6fa;color:var(--navy2);font-size:12.5px;text-transform:uppercase;letter-spacing:.05em}
+  .scoretable td:last-child{white-space:nowrap}
+  table.data{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  table.data th,table.data td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  table.data th{background:#f3f6fa;color:var(--navy2)}
+  .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .b-red{background:var(--redbg);color:var(--red)}
+  .b-amber{background:var(--amberbg);color:var(--amber)}
+  .b-green{background:var(--greenbg);color:var(--green)}
+  .callout{border-left:4px solid var(--blue);background:#f1f6fe;border-radius:0 10px 10px 0;padding:14px 18px;margin:16px 0}
+  .callout.warn{border-color:var(--amber);background:var(--amberbg)}
+  .callout.bad{border-color:var(--red);background:var(--redbg)}
+  .callout.good{border-color:var(--green);background:var(--greenbg)}
+  .callout p:last-child{margin-bottom:0}
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  .panel{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .panel.good{background:var(--greenbg);border-color:#bfe3c9}
+  .panel.bad{background:var(--redbg);border-color:#edc9c9}
+  .panel h4{margin:0 0 8px;font-size:15px}
+  .panel ul{padding-left:20px;margin:0}
+  .panel li{margin:6px 0;font-size:14px}
+  .tick{color:var(--green);font-weight:800}
+  .cross{color:var(--red);font-weight:800}
+  /* priority matrix */
+  .prio{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+  .prio .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fbfcfe}
+  .prio .box h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 0 0}
+  .phase{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:14px 18px;margin:12px 0;background:#fbfcfe}
+  .phase h4{margin:0 0 6px;color:var(--navy)}
+  .phase .when{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .pill{display:inline-block;background:#eef2f7;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;color:#44515e;margin:2px 4px 2px 0}
+  @media(max-width:760px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .twocol,.prio{grid-template-columns:1fr}
+    nav.toc ol{columns:1}
+    header.top h1{font-size:27px}
+  }
+  @media print{
+    body{background:#fff}
+    section,nav.toc{box-shadow:none;break-inside:avoid}
+    header.top{background:var(--navy) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    a{color:var(--ink)}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">SEO, tehnicki i poslovni audit</p>
+    <h1>NovaTeh Servis - stanje sajta i vidljivost na Google-u</h1>
+    <p class="sub">Fokus: zasto pozivi dolaze iz unutrasnjosti, a ne iz Beograda.</p>
+    <div class="metabar">
+      <span>Predmet: <b>novatehservis.com</b></span>
+      <span>Delatnost: <b>Servis bele tehnike, Beograd</b></span>
+      <span>Datum analize: <b>21.12.2026.</b></span>
+      <span>Priprema: <b>WebCodeTeam</b></span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <nav class="toc">
+    <h4>Sadrzaj</h4>
+    <ol>
+      <li><a href="#rezime">Rezime za odlucivanje</a></li>
+      <li><a href="#metod">Metodologija i izvori</a></li>
+      <li><a href="#ocena">Ocena po oblastima</a></li>
+      <li><a href="#sajt">A. Stanje sajta</a></li>
+      <li><a href="#google">B. Kako ga Google vidi</a></li>
+      <li><a href="#dijagnoza">C. Dijagnoza: pozivi iz unutrasnjosti</a></li>
+      <li><a href="#dobro-lose">D. Sta je dobro, a sta ne valja</a></li>
+      <li><a href="#benchmark">E. Benchmark: kako izgleda dobar sajt</a></li>
+      <li><a href="#preporuka">F. Preporuka: da li raditi nov sajt</a></li>
+      <li><a href="#plan">G. Predlog plana po fazama</a></li>
+    </ol>
+  </nav>
+
+  <!-- ============ REZIME ============ -->
+  <section id="rezime">
+    <h2><span class="num">0</span>Rezime za odlucivanje</h2>
+    <p class="lead">Najvaznije u pet minuta. Detalji i dokazi su u nastavku.</p>
+
+    <div class="kpis">
+      <div class="kpi"><div class="v">C-</div><div class="l">Ukupna ocena digitalnog nastupa</div></div>
+      <div class="kpi"><div class="v">3</div><div class="l">Indeksirane strane na Google-u</div></div>
+      <div class="kpi"><div class="v">0</div><div class="l">Strukturiranih podataka (schema)</div></div>
+      <div class="kpi"><div class="v">Ne</div><div class="l">U lokalnom paku za glavni upit</div></div>
+    </div>
+
+    <p style="margin-top:20px">NovaTeh Servis <b>postoji na internetu i registrovan je kao firma</b> (posluje od decembra 2021), ima aktivnu Facebook stranicu (preko 2.600 pratilaca), ocenu <b>5,0</b> na Google-u i prepoznat je od strane Google AI pregleda. To je solidna osnova. Medjutim, sam sajt je napravljen na <b>Google Sites</b> platformi i tehnicki je vrlo slab, a lokalna (beogradska) vidljivost je gotovo nepostojeca.</p>
+
+    <div class="callout bad">
+      <p><b>Glavni zakljucak o poslovnom problemu.</b> Firma je <b>nacionalno pronalaziva, a lokalno nevidljiva</b>. Za generic upite tipa "servis [brend]" sajt se moze pojaviti siroko po Srbiji gde je konkurencija slaba, pa zovu ljudi iz unutrasnjosti. Istovremeno, za beogradske upite poput <i>"servis bele tehnike Beograd"</i> firma se <b>ne pojavljuje u lokalnom paku</b> (mapa + top 3), gde dominiraju konkurenti sa 140 i vise recenzija i 10+ godina staza. Zato Beogradjani ne zovu.</p>
+    </div>
+
+    <h3>Tri stvari koje najvise kostaju (danas)</h3>
+    <ol>
+      <li><b>Google Business Profile deluje nepreuzet</b> i ima malo recenzija. U Beogradu se lokalni biznis dobija preko mape i recenzija, a tu su konkurenti daleko ispred.</li>
+      <li><b>Sajt ne salje lokalne signale.</b> Jezik stranice je prijavljen kao <code>en-US</code> (iako je sadrzaj srpski), nema opisa (meta description), nema <code>LocalBusiness</code> strukturiranih podataka, nema beogradskih kvartova u sadrzaju.</li>
+      <li><b>Konverzija curi.</b> Telefon nije klikabilan, a kontakt forma je Google Form koji <b>trazi prijavu na Google nalog</b> da bi se poslala poruka. Veliki deo posetilaca tu odustane.</li>
+    </ol>
+
+    <div class="callout good">
+      <p><b>Preporuka ukratko.</b> Da, isplati se izraditi nov, pravi sajt (nivo kakav imamo na <b>webcodeteam.com</b>: server-rendered, strukturirani podaci, i18n, brzina, blog). Ali uz vaznu napomenu: <b>sam sajt nece resiti problem lokalnih poziva.</b> Najbrzi efekat daje lokalni SEO paket (preuzimanje i optimizacija Google profila, recenzije, uskladjen NAP, beogradske landing strane). Najbolji rezultat je kombinacija: nov sajt kao temelj plus lokalni SEO kao motor.</p>
+    </div>
+  </section>
+
+  <!-- ============ METODOLOGIJA ============ -->
+  <section id="metod">
+    <h2><span class="num">1</span>Metodologija i izvori</h2>
+    <p class="lead">Sta je tacno provereno i odakle podaci, da bi nalazi bili proverljivi.</p>
+    <ul>
+      <li><b>Pregled samog sajta uzivo:</b> HTML izvor, meta oznake, zaglavlja (H1-H3), slike, strukturirani podaci, linkovi, kontakt elementi, platforma hostinga.</li>
+      <li><b>Provera indeksacije:</b> Google upit <code>site:novatehservis.com</code>.</li>
+      <li><b>Brend pretraga:</b> <code>novatehservis</code> - pregled AI odgovora, panela preduzeca i Google Business profila.</li>
+      <li><b>Komercijalna pretraga:</b> <code>servis bele tehnike beograd</code> - lokalni pak i konkurencija.</li>
+      <li><b>Tehnicke rute:</b> provera <code>robots.txt</code> i <code>sitemap.xml</code>.</li>
+    </ul>
+    <div class="callout warn">
+      <p><b>Ogranicenje.</b> Ovo je spoljni (black-box) audit. Za precizne brojeve (poseti, izvori saobracaja, geografija poziva, pozicije po kljucnim recima) potreban je pristup Google Search Console nalogu, Google Business profilu i evidenciji poziva. Sve ocene u izvestaju su konzervativne i zasnovane na onome sto je javno vidljivo na dan analize.</p>
+    </div>
+  </section>
+
+  <!-- ============ OCENA PO OBLASTIMA ============ -->
+  <section id="ocena">
+    <h2><span class="num">2</span>Ocena po oblastima</h2>
+    <p class="lead">Brzi pregled jacine i slabosti po kategorijama.</p>
+    <table class="scoretable">
+      <thead><tr><th>Oblast</th><th>Nalaz</th><th>Ocena</th></tr></thead>
+      <tbody>
+        <tr><td>Platforma i tehnicka osnova</td><td>Google Sites, bez kontrole nad tehnickim SEO elementima</td><td><span class="badge b-red">Slabo</span></td></tr>
+        <tr><td>Tehnicki SEO (meta, jezik, schema)</td><td>Nema opisa, jezik en-US, bez strukturiranih podataka, bez sitemap-a</td><td><span class="badge b-red">Slabo</span></td></tr>
+        <tr><td>On-page i struktura sadrzaja</td><td>Pet H1 oznaka, tanak sadrzaj, bez lokalnih kljucnih reci</td><td><span class="badge b-amber">Ispod proseka</span></td></tr>
+        <tr><td>Konverzija i UX</td><td>Telefon nije klikabilan, forma trazi Google prijavu</td><td><span class="badge b-red">Slabo</span></td></tr>
+        <tr><td>Indeksacija</td><td>Sve tri strane indeksirane</td><td><span class="badge b-green">U redu</span></td></tr>
+        <tr><td>Google Business Profile</td><td>Postoji, ocena 5,0, ali deluje nepreuzet i ima malo recenzija</td><td><span class="badge b-amber">Delimicno</span></td></tr>
+        <tr><td>Lokalna vidljivost (Beograd)</td><td>Nema u lokalnom paku za glavni upit</td><td><span class="badge b-red">Slabo</span></td></tr>
+        <tr><td>NAP konzistentnost</td><td>Dve razlicite adrese na sajtu i u registru</td><td><span class="badge b-amber">Rizik</span></td></tr>
+        <tr><td>AI / LLM vidljivost</td><td>Pojavljuje se u AI pregledu, ali oslonjen na tudje izvore</td><td><span class="badge b-amber">Delimicno</span></td></tr>
+        <tr><td>Drustvene mreze</td><td>Aktivan Facebook, 2.600+ pratilaca</td><td><span class="badge b-green">Dobro</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ A. STANJE SAJTA ============ -->
+  <section id="sajt">
+    <h2><span class="num">A</span>Stanje sajta</h2>
+    <p class="lead">Sta sajt jeste i gde su tehnicki problemi.</p>
+
+    <h3>A1. Platforma i hosting</h3>
+    <p>Sajt je izradjen na <b>Google Sites</b> platformi (potvrdjeno po strukturi stranice, nacinu ucitavanja i sistemskim oznakama). To je besplatan, jednostavan alat, ali nosi ozbiljna ogranicenja za biznis koji zeli da se pozicionira:</p>
+    <ul>
+      <li>Nema kontrole nad meta oznakama, strukturiranim podacima, URL strukturom i jezickim signalima.</li>
+      <li>Nema prave <code>robots.txt</code> ni <code>sitemap.xml</code> kontrole (oba su vratila gresku 404).</li>
+      <li>Nema mogucnosti optimizacije brzine (Core Web Vitals), kompresije slika, ni naprednog kesiranja.</li>
+      <li>Dizajn i funkcionalnost su u okviru sablona, bez prostora za konverzione elemente (pozivi na akciju, cenovnik, forme po meri).</li>
+    </ul>
+
+    <h3>A2. Tehnicki SEO</h3>
+    <table class="data">
+      <thead><tr><th>Element</th><th>Stanje</th><th>Problem</th></tr></thead>
+      <tbody>
+        <tr><td>Jezik strane (<code>lang</code>)</td><td><code>en-US</code></td><td><span class="badge b-red">Pogresno</span> Sadrzaj je srpski, a signalizira se engleski. Zbunjuje Google i za lokalnu i za jezicku relevantnost.</td></tr>
+        <tr><td>Naslov strane (<code>title</code>)</td><td>"NovaTeh Servis" (14 znakova)</td><td><span class="badge b-amber">Slabo</span> Nema kljucnih reci ("servis bele tehnike", "Beograd"). Propusteno najvrednije SEO mesto.</td></tr>
+        <tr><td>Opis strane (meta description)</td><td>Ne postoji</td><td><span class="badge b-red">Nedostaje</span> Google sam izvlaci tekst za prikaz; nema kontrole nad porukom u rezultatima.</td></tr>
+        <tr><td>Strukturirani podaci (schema)</td><td>0 blokova</td><td><span class="badge b-red">Nedostaje</span> Nema <code>LocalBusiness</code>, radnog vremena, adrese, telefona u masinski citljivom formatu. Kljucno za lokalni i AI prikaz.</td></tr>
+        <tr><td>Kanonski URL (canonical)</td><td>Ne postoji</td><td><span class="badge b-amber">Rizik</span> Slabija kontrola duplikata (srpska i engleska verzija).</td></tr>
+        <tr><td>Hreflang (sr/en)</td><td>0</td><td><span class="badge b-amber">Nedostaje</span> Postoje srpska i engleska verzija, ali bez jezickog povezivanja.</td></tr>
+        <tr><td>robots.txt / sitemap.xml</td><td>Oba 404</td><td><span class="badge b-amber">Nedostaje</span> Nema vodjenja pretrazivaca kroz sajt.</td></tr>
+        <tr><td>Viewport (mobilni)</td><td>Postoji</td><td><span class="badge b-green">U redu</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>A3. On-page i struktura sadrzaja</h3>
+    <ul>
+      <li><b>Pet <code>H1</code> oznaka</b> na jednoj strani ("NovaTeh Servis", "Radno Vreme", "Adresa", "Telefon", "Email"). Pravilno je jedan H1 po strani; sekcije treba da budu H2/H3. Hijerarhija je razbijena.</li>
+      <li><b>Tanak sadrzaj.</b> Jedan pasus opisa plus lista usluga. Dovoljno da se kaze sta rade, nedovoljno da se rangira za konkurentne upite.</li>
+      <li><b>Nema lokalne specificnosti.</b> Ponavlja se "ceo Beograd" i "beogradske opstine", ali nema naziva kvartova, opstina ni servisnih zona koje bi gradile lokalnu relevantnost (Zvezdara, Vracar, Palilula, Mirijevo i slicno).</li>
+      <li><b>Nabrojani brendovi</b> (Bosch, Gorenje, Beko, Samsung, Miele, LG, Candy, Whirlpool, Indesit) su dobra osnova, ali bez zasebnih strana po brendu/uredjaju koje bi hvatale te pretrage.</li>
+    </ul>
+
+    <h3>A4. Konverzija i korisnicko iskustvo</h3>
+    <div class="callout bad">
+      <p><b>Dva ozbiljna curenja konverzije:</b></p>
+      <p>1. <b>Telefon nije klikabilan.</b> Broj <code>+381 64 486 3046</code> je prikazan kao obican tekst, bez <code>tel:</code> linka. Na mobilnom (gde je vecina posetilaca servisa) poziv nije jedan dodir, nego kopiranje broja. Deo ljudi odustane.</p>
+      <p>2. <b>Kontakt forma trazi Google prijavu.</b> "Email" sekcija je ugradjeni Google Form koji zahteva da posetilac bude prijavljen na Google nalog ("Switch account", "Not shared"). Za veliki deo korisnika to je prepreka. Servis bele tehnike treba poziv ili poruku u dva dodira, bez logovanja.</p>
+    </div>
+    <p>Dodatno: nema jasnog, uocljivog poziva na akciju ("Pozovite odmah", "Zakazite izlazak majstora") iznad preloma, ni cenovnika / okvirne cene izlaska, sto su cesta pitanja korisnika.</p>
+
+    <h3>A5. Performanse i mobilni prikaz</h3>
+    <p>Google Sites generise relativno tezak kod i ne dozvoljava kontrolu nad brzinom ucitavanja, optimizacijom slika ni Core Web Vitals metrikama. Za lokalni servis gde vecina dolazi sa telefona, brzina direktno utice i na rangiranje i na broj poziva. Precizne vrednosti treba izmeriti (PageSpeed Insights), ali platforma po dizajnu ogranicava koliko se tu moze popraviti.</p>
+  </section>
+
+  <!-- ============ B. KAKO GA GOOGLE VIDI ============ -->
+  <section id="google">
+    <h2><span class="num">B</span>Kako ga Google vidi</h2>
+    <p class="lead">Od indeksacije, preko brend pretrage i AI pregleda, do lokalne konkurencije.</p>
+
+    <h3>B1. Indeksacija</h3>
+    <p>Upit <code>site:novatehservis.com</code> vraca <b>tri indeksirane strane</b>: pocetna (srpski), engleska verzija i Galerija. Sajt jeste u Google indeksu, sto je dobro. Posto nema meta opisa, Google za prikaz sam izvlaci prvi pasus teksta, pa poruka u rezultatima nije pod kontrolom firme.</p>
+    <div class="callout good"><p><span class="tick">+</span> Indeksacija radi. Problem nije "da li je na Google-u", nego "gde se i za sta pojavljuje".</p></div>
+
+    <h3>B2. Brend pretraga i AI vidljivost</h3>
+    <p>Za upit <code>novatehservis</code> Google:</p>
+    <ul>
+      <li>Autokoriguje u "novateh servis" i tacno prepoznaje firmu.</li>
+      <li>Prikazuje <b>AI pregled</b> koji firmu opisuje kao registrovani servis bele tehnike u Beogradu i vuce kontakt/lokaciju. To znaci da je firma vidljiva i u AI odgovorima.</li>
+      <li>Prikazuje panel preduzeca sa ocenom <b>5,0</b> i opisom "Servis bele tehnike u Beogradu".</li>
+    </ul>
+    <div class="callout warn">
+      <p><b>Vazna nijansa za LLM vidljivost.</b> AI pregled vuce podatke i sa sajta i sa <b>tudjih izvora</b> (poslovni registar CompanyWall). Posto sajt nema strukturirane podatke, firma ne kontrolise u potpunosti kako je AI prikazuje. Pravi sajt sa <code>LocalBusiness</code> i jasnim sadrzajem daje AI sistemima cist, kontrolisan izvor - to je razlika izmedju "slucajno pomenut" i "pouzdano prikazan".</p>
+    </div>
+
+    <h3>B3. Google Business Profile</h3>
+    <p>Profil postoji, ocenom 5,0, sa fotografijama i lokacijom na mapi. Ali:</p>
+    <ul>
+      <li>Panel nudi opciju <b>"Vlasnik ste ovog preduzeca?"</b>, sto snazno ukazuje da profil <b>nije preuzet (verifikovan)</b> od strane vlasnika. Nepreuzet profil znaci da firma ne upravlja podacima, ne moze da odgovara na recenzije, dodaje objave, usluge, pitanja i odgovore, ni da koristi statistiku.</li>
+      <li><b>Mali broj recenzija.</b> Ocena 5,0 je odlicna, ali po broju recenzija firma zaostaje za liderima (videti B4). U lokalnom SEO broj recenzija je jedan od najjacih faktora.</li>
+    </ul>
+    <div class="callout bad"><p><span class="cross">!</span> Preuzimanje i optimizacija Google profila je najbrza i najjeftinija poluga za vise beogradskih poziva. Ovo treba uraditi prvo, nezavisno od odluke o sajtu.</p></div>
+
+    <h3>B4. Komercijalni upit i lokalni pak</h3>
+    <p>Za upit <code>servis bele tehnike beograd</code> (upit koji koristi beogradski kupac spreman da plati), lokalni pak (mapa + top preduzeca) izgleda ovako:</p>
+    <table class="data">
+      <thead><tr><th>Pozicija</th><th>Firma</th><th>Ocena (recenzije)</th><th>Signal</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Elektro Petrovic 011</td><td>4,9 (149)</td><td>Vise od 10 godina poslovanja</td></tr>
+        <tr><td>2</td><td>Servis Bele Tehnike i Klima 24/7</td><td>5,0 (7)</td><td>Online procene</td></tr>
+        <tr><td>3</td><td>Servis Bele Tehnike (Zarkovo)</td><td>5,0 (2)</td><td>Lokacija u gradu</td></tr>
+        <tr><td>Sponzorisano</td><td>Gorenje Hisense ovlasceni servis - BeovatO11</td><td>4,0 (141)</td><td>Placeni oglas + ovlasceni servis</td></tr>
+        <tr style="background:var(--redbg)"><td>-</td><td><b>NovaTeh Servis</b></td><td>5,0 (malo)</td><td><b>Nije u lokalnom paku za ovaj upit</b></td></tr>
+      </tbody>
+    </table>
+    <p>Lideri imaju 140 i vise recenzija i dugogodisnje prisustvo. NovaTeh sa odlicnom ocenom ali malim brojem recenzija i (verovatno) nepreuzetim profilom ne ulazi u top 3 koji vide beogradski kupci. Takodje se vidi da konkurencija koristi i Google oglase (sponzorisano), sto je kanal koji NovaTeh ne koristi.</p>
+
+    <h3>B5. NAP konzistentnost (naziv, adresa, telefon)</h3>
+    <p>Pronadjene su <b>dve razlicite adrese</b>, sto je rizik za lokalni SEO (Google treba jedinstven, dosledan podatak o lokaciji):</p>
+    <table class="data">
+      <thead><tr><th>Izvor</th><th>Adresa</th></tr></thead>
+      <tbody>
+        <tr><td>Sajt i Google Business Profile</td><td>Bulevar kralja Aleksandra 614, Beograd (11050)</td></tr>
+        <tr><td>Poslovni registar (CompanyWall)</td><td>Narodnog fronta 90, 11050 Beograd (Zvezdara)</td></tr>
+      </tbody>
+    </table>
+    <p>Razlika izmedju servisne i registrovane adrese je uobicajena, ali Google i korisnici treba da vide <b>jednu, konzistentnu servisnu lokaciju</b> svuda (sajt, profil, drustvene mreze, direktorijumi). Neuskladjen NAP razvodnjava lokalne signale.</p>
+  </section>
+
+  <!-- ============ C. DIJAGNOZA ============ -->
+  <section id="dijagnoza">
+    <h2><span class="num">C</span>Dijagnoza: zasto zovu iz unutrasnjosti, a ne iz Beograda</h2>
+    <p class="lead">Centralno pitanje klijenta. Evo najverovatnijeg mehanizma, zasnovanog na nalazima.</p>
+
+    <p>Problem nije slucajnost, nego posledica strukture vidljivosti. Dva kanala rade u suprotnim smerovima:</p>
+
+    <div class="twocol">
+      <div class="panel good">
+        <h4>Zasto zovu iz unutrasnjosti</h4>
+        <ul>
+          <li>Sajt pominje <b>mnogo brendova</b> (Miele, Candy, Indesit, Whirlpool...) bez lokalnog kvalifikatora. Za upite tipa "servis [brend]" u manjim mestima konkurencija je slaba, pa se beogradski sajt pojavljuje siroko po Srbiji.</li>
+          <li>U unutrasnjosti cesto nema jakog lokalnog servisa, pa ljudi pretrazuju genericki i zovu prvi broj koji nadju.</li>
+          <li><b>Facebook domet</b> (2.600+ pratilaca) i deljenja ne postuju granicu grada.</li>
+          <li>Broj telefona moze biti preuzet na nacionalne agregatore/direktorijume.</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h4>Zasto ne zovu iz Beograda</h4>
+        <ul>
+          <li>Beogradski kupac trazi <b>"...Beograd"</b> i gleda <b>mapu (lokalni pak)</b>. Tu NovaTeh ne ulazi u top 3.</li>
+          <li>Google profil deluje <b>nepreuzet</b> i ima <b>malo recenzija</b>, pa gubi od konkurenata sa 140+ recenzija.</li>
+          <li>Sajt ne salje lokalne signale: jezik <code>en-US</code>, bez <code>LocalBusiness</code> scheme, bez kvartova i opstina u sadrzaju.</li>
+          <li>Neuskladjen NAP dodatno slabi lokalnu relevantnost.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>Jednom recenicom:</b> firma "zeti" pogresnu geografiju - nacionalnu dugorepaste pretrage gde je konkurencija slaba, a propusta beogradsku lokalnu tanost gde su kupci, jer je lokalno nevidljiva na mapi.</p>
+    </div>
+    <p><b>Kako ovo potvrditi brojkama (preporuceno):</b> Google Search Console (koji upiti i lokacije donose prikaze i klikove), statistika Google profila (odakle dolaze pozivi i zahtevi za rutu) i evidencija poziva iz servisa (grad pozivaoca). To pretvara ovu hipotezu u dokaz i meri efekat intervencija.</p>
+  </section>
+
+  <!-- ============ D. DOBRO / LOSE ============ -->
+  <section id="dobro-lose">
+    <h2><span class="num">D</span>Sta je dobro, a sta ne valja</h2>
+    <div class="twocol">
+      <div class="panel good">
+        <h4><span class="tick">+</span> Sta je dobro (temelj na kojem se gradi)</h4>
+        <ul>
+          <li>Registrovana firma sa istorijom (od 12/2021), PIB i maticni broj javni.</li>
+          <li>Ocena <b>5,0</b> na Google-u - reputacija je zdrava.</li>
+          <li>Aktivan Facebook sa 2.600+ pratilaca i realnim objavama radova.</li>
+          <li>Sajt je indeksiran i firma je prepoznata u Google AI pregledu.</li>
+          <li>Jasno definisane usluge i lista brendova - dobar sadrzajni materijal za nov sajt.</li>
+          <li>Postoji dvojezicnost (srpski/engleski) kao ideja.</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h4><span class="cross">-</span> Sta ne valja (prioriteti za popravku)</h4>
+        <ul>
+          <li>Google Sites platforma - bez kontrole nad tehnickim SEO i brzinom.</li>
+          <li>Jezik <code>en-US</code>, nema meta opisa, nema strukturiranih podataka.</li>
+          <li>Pet H1 oznaka, tanak sadrzaj, bez lokalnih kljucnih reci.</li>
+          <li>Telefon nije klikabilan; kontakt forma trazi Google prijavu.</li>
+          <li>Google Business Profile verovatno nepreuzet i sa malo recenzija.</li>
+          <li>Nije u beogradskom lokalnom paku za glavni komercijalni upit.</li>
+          <li>Neuskladjene adrese (NAP) izmedju sajta i registra.</li>
+          <li>Nema sitemap-a, bez cenovnika i jakog poziva na akciju.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ E. BENCHMARK ============ -->
+  <section id="benchmark">
+    <h2><span class="num">E</span>Benchmark: kako izgleda dobar sajt</h2>
+    <p class="lead">Referenca je nas sajt <b>webcodeteam.com</b> - dobro pozicioniran i za Google i za AI/LLM. Evo sta ga cini takvim i sta bi NovaTeh dobio.</p>
+    <table class="data">
+      <thead><tr><th>Dimenzija</th><th>NovaTeh (Google Sites) danas</th><th>Standard "dobrog" sajta (webcodeteam)</th></tr></thead>
+      <tbody>
+        <tr><td>Tehnologija</td><td>Sablonski Google Sites</td><td>Server-rendered aplikacija (brza, pod punom kontrolom)</td></tr>
+        <tr><td>Strukturirani podaci</td><td>Nema</td><td><code>LocalBusiness</code>, usluge, FAQ, ocene - masinski citljivo za Google i AI</td></tr>
+        <tr><td>Meta i jezik</td><td>Bez opisa, <code>en-US</code></td><td>Potpune meta oznake, ispravan <code>sr</code>, hreflang za vise jezika</td></tr>
+        <tr><td>Sitemap / robots</td><td>Nema (404)</td><td>Automatski <code>sitemap.xml</code> i <code>robots.txt</code></td></tr>
+        <tr><td>Brzina (Core Web Vitals)</td><td>Ogranicena platformom</td><td>Optimizovane slike, kesiranje, visok skor</td></tr>
+        <tr><td>Sadrzaj za rangiranje</td><td>Jedna tanka strana</td><td>Strane po uslugama/brendovima + blog (saveti, vodici)</td></tr>
+        <tr><td>Lokalne strane</td><td>Nema</td><td>Strane po kvartovima/opstinama Beograda</td></tr>
+        <tr><td>Konverzija</td><td>Tekstualni telefon, forma uz login</td><td>Klik-poziv, WhatsApp/Viber, forma bez logovanja, CTA</td></tr>
+        <tr><td>AI / LLM vidljivost</td><td>Oslonjena na tudje izvore</td><td>Cist, strukturiran izvor koji AI pouzdano cita</td></tr>
+      </tbody>
+    </table>
+    <div class="callout good"><p>Isti pristup koji je webcodeteam.com ucinio dobro pozicioniranim (SSR + schema + i18n + sadrzaj + brzina) direktno se prenosi na servis bele tehnike. Razlika u rezultatu izmedju Google Sites strane i ovakvog sajta je velika i merljiva.</p></div>
+  </section>
+
+  <!-- ============ F. PREPORUKA ============ -->
+  <section id="preporuka">
+    <h2><span class="num">F</span>Preporuka: da li raditi nov sajt</h2>
+    <p><b>Da - preporuka je izrada novog sajta</b> po standardu webcodeteam.com, jer trenutna Google Sites platforma tehnicki onemogucava ozbiljan SEO i konverziju. Nov sajt je temelj koji otklanja vecinu nalaza iz sekcija A i B odjednom.</p>
+    <div class="callout warn">
+      <p><b>Postenje prema klijentu (vazno za ponudu).</b> Nov sajt sam po sebi <b>nece preko noci</b> doneti beogradske pozive. Lokalne pozive u Beogradu pre svega donosi <b>Google Business Profile + recenzije + lokalni signali</b>. Zato preporuka nije "samo sajt", nego paket:</p>
+      <ul style="margin-top:6px">
+        <li><b>Nov sajt</b> kao trajni temelj (brzina, schema, sadrzaj, konverzija, dvojezicnost).</li>
+        <li><b>Lokalni SEO</b> kao motor (preuzimanje profila, recenzije, uskladjen NAP, beogradske strane).</li>
+        <li>Opciono <b>Google oglasi</b> za beogradske upite dok organski rezultati ne ojacaju (konkurenti vec koriste ovaj kanal).</li>
+      </ul>
+    </div>
+    <p>Ovakvo pozicioniranje (temelj + motor) direktno napada problem zbog kog klijent i trazi pomoc: premalo beogradskih poziva.</p>
+  </section>
+
+  <!-- ============ G. PLAN ============ -->
+  <section id="plan">
+    <h2><span class="num">G</span>Predlog plana po fazama</h2>
+    <p class="lead">Redosled je biran tako da najbrze poluge idu prve, nezavisno od izrade sajta.</p>
+
+    <div class="phase">
+      <span class="when">Faza 0 - odmah, niska cena, brz efekat</span>
+      <h4>Lokalni temelj (ne ceka sajt)</h4>
+      <ul>
+        <li>Preuzeti i verifikovati Google Business Profile.</li>
+        <li>Uskladiti NAP (jedna servisna adresa svuda), uneti kategorije, usluge, radno vreme, servisnu zonu.</li>
+        <li>Pokrenuti sistematsko prikupljanje recenzija od zadovoljnih beogradskih musterija (link za ocenu uz svaki zavrsen posao).</li>
+        <li>Na postojecem sajtu bar privremeno: klikabilan <code>tel:</code> broj i WhatsApp/Viber dugme.</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <span class="when">Faza 1 - izrada novog sajta</span>
+      <h4>Temelj po standardu webcodeteam</h4>
+      <ul>
+        <li>Server-rendered sajt, ispravan jezik <code>sr</code> (plus <code>en</code> sa hreflang), pune meta oznake.</li>
+        <li><code>LocalBusiness</code> i FAQ strukturirani podaci, <code>sitemap.xml</code>, <code>robots.txt</code>.</li>
+        <li>Strane po uslugama i brendovima (servis ves masina, frizidera, sudo masina, Bosch, Gorenje, Samsung...).</li>
+        <li>Konverzija: klik-poziv, poruka bez logovanja, jasni CTA, okvirne cene izlaska, radno vreme.</li>
+        <li>Optimizacija brzine i slika (Core Web Vitals).</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <span class="when">Faza 2 - lokalni i sadrzajni rast</span>
+      <h4>Motor za beogradske pozive</h4>
+      <ul>
+        <li>Landing strane po beogradskim opstinama/kvartovima (Zvezdara, Vracar, Palilula, Zvezdara, Novi Beograd...).</li>
+        <li>Blog sa savetima i vodicima (tipa "zasto ves masina ne centrifugira") koji hvata informacione pretrage i hrani AI odgovore.</li>
+        <li>Povezivanje Google Search Console i merenje pozicija i geografije.</li>
+        <li>Nastavak recenzija i lokalnih citata (konzistentni direktorijumi).</li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <span class="when">Faza 3 - opciono ubrzanje</span>
+      <h4>Plaveni kanal</h4>
+      <ul>
+        <li>Google oglasi ciljani na Beograd za komercijalne upite, dok organika ne preuzme.</li>
+        <li>Remarketing i Performance Max po potrebi.</li>
+      </ul>
+    </div>
+
+    <h3>Prioritetna matrica</h3>
+    <div class="prio">
+      <div class="box">
+        <h4><span class="dot" style="background:var(--green)"></span>Brzo i jeftino (uraditi prvo)</h4>
+        <span class="pill">Preuzeti Google profil</span>
+        <span class="pill">Recenzije</span>
+        <span class="pill">Klik-poziv</span>
+        <span class="pill">Uskladiti NAP</span>
+        <span class="pill">WhatsApp/Viber</span>
+      </div>
+      <div class="box">
+        <h4><span class="dot" style="background:var(--blue)"></span>Veca vrednost (temelj)</h4>
+        <span class="pill">Nov sajt (SSR)</span>
+        <span class="pill">LocalBusiness schema</span>
+        <span class="pill">Strane po uslugama</span>
+        <span class="pill">Brzina</span>
+      </div>
+      <div class="box">
+        <h4><span class="dot" style="background:var(--amber)"></span>Srednji rok</h4>
+        <span class="pill">Kvartovske strane</span>
+        <span class="pill">Blog / vodici</span>
+        <span class="pill">Search Console</span>
+        <span class="pill">Direktorijumi</span>
+      </div>
+      <div class="box">
+        <h4><span class="dot" style="background:var(--muted)"></span>Opciono / po budzetu</h4>
+        <span class="pill">Google oglasi (Beograd)</span>
+        <span class="pill">Remarketing</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="footer">Izvestaj pripremljen 21.12.2026. na osnovu javno dostupnih podataka i pregleda sajta uzivo. Nalazi odrazavaju stanje na dan analize i mogu se promeniti kada se azuriraju sajt, Google profil ili rezultati pretrage.</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name = "novatehservis"
+main = ".open-next/worker.js"
+compatibility_date = "2026-07-16"
+compatibility_flags = ["nodejs_compat"]
+
+# Sajt ide iskljucivo preko pravog domena (Custom Domain novatehservis.com + www),
+# koji se vezuje u Cloudflare dashboardu. Ne zelimo .workers.dev duplikat koji deli
+# SEO signal sa pravim domenom.
+# MORA biti pre svih [tabela]: TOML inace ove kljuceve svrsta pod poslednju otvorenu
+# tabelu i wrangler ih ignorise uz WARNING.
+workers_dev = false
+preview_urls = false
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+# Runtime promenljive za Worker. Javne vrednosti, ovaj fajl ide u git.
+# SITE_URL je ovde za runtime (API rute); staticne stranice dobijaju SITE_URL pri
+# buildu iz deploy skripte u package.json.
+[vars]
+SITE_URL = "https://novatehservis.com"
+# Postaviti kad domen bude verifikovan na resend.com/domains, pa mejl ide sa samog
+# domena a lead-ovi stizu u sanduce servisa.
+PRIJAVE_FROM = "prijave@novatehservis.com"
+PRIJAVE_TO = "info@novatehservis.com"
+# Mejl na koji agenti salju zahtev (double opt-in potvrda ide ovde).
+AGENT_CONTACT_TO = "info@novatehservis.com"
+
+# TAJNE se NE stavljaju ovde (fajl je u gitu). Postaviti jednom preko:
+#   npx wrangler secret put RESEND_API_KEY
+#   npx wrangler secret put TURNSTILE_SECRET_KEY
+#   npx wrangler secret put AGENT_TOKEN_SECRET
