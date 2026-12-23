@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { saKosomCrtom } from "@/lib/seo";
 import { usluge, brendovi } from "@/lib/content";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, getClusterKeysWithPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
@@ -42,6 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.7,
+    });
+  }
+
+  for (const k of getClusterKeysWithPosts()) {
+    unosi.push({
+      url: `${site.url}${saKosomCrtom(`/saveti/${k}`)}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.6,
     });
   }
 

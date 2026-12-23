@@ -48,21 +48,21 @@ servis-ves-masina) ili "drugo".
 Nacini kontakta:
 
 - Email: info@novatehservis.com
-- REST endpoint: POST https://novatehservis.com/api/agent-contact
-- MCP konektor (Streamable HTTP, JSON-RPC): https://novatehservis.com/api/mcp
+- REST endpoint: POST https://novatehservis.com/api/agent-contact/
+- MCP konektor (Streamable HTTP, JSON-RPC): https://novatehservis.com/api/mcp/
   Alati: list_services, list_brands, submit_service_request.
 - OpenAPI opis: https://novatehservis.com/openapi.json
 - Discovery manifest: https://novatehservis.com/.well-known/mcp.json
 
 Primer REST poziva:
 
-    curl -X POST https://novatehservis.com/api/agent-contact \
+    curl -X POST https://novatehservis.com/api/agent-contact/ \
       -H "Content-Type: application/json" \
       -d '{"name":"Petar Petrovic","email":"petar@primer.rs","phone":"0641234567","service":"servis-ves-masina","brand":"Bosch","address":"Zvezdara","message":"Ves masina ne centrifugira, treba izlazak majstora."}'
 
 Primer MCP poziva (JSON-RPC tools/call za submit_service_request):
 
-    POST https://novatehservis.com/api/mcp
+    POST https://novatehservis.com/api/mcp/
     {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"submit_service_request","arguments":{"name":"Petar Petrovic","email":"petar@primer.rs","service":"servis-ves-masina","message":"Ves masina ne centrifugira."}}}
 
 Oba vracaju rezultat "pending_confirmation"; zahtev se isporucuje tek kad vlasnik

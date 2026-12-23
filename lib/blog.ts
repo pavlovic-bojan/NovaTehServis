@@ -25,12 +25,44 @@ export const clusterLabels: Record<string, string> = {
   vodici: "Praktični vodiči",
 };
 
+// Kratak opis kategorije (podnaslov arhive i meta description).
+export const clusterDescriptions: Record<string, string> = {
+  kvarovi:
+    "Šta znače simptomi kvara na beloj tehnici i kada ima smisla popravka - veš mašina, frižider, sudo mašina i ostali uređaji.",
+  odrzavanje:
+    "Održavanje bele tehnike koje produžava vek uređaja i sprečava česte kvarove.",
+  kupovina:
+    "Kada se isplati popravka a kada nov uređaj, i kako izabrati pravu belu tehniku.",
+  brendovi:
+    "Saveti vezani za pojedinačne brendove bele tehnike koje servisiramo.",
+  vodici:
+    "Praktični vodiči korak po korak za probleme sa belom tehnikom u domu.",
+};
+
 export function getAllPosts(): BlogPost[] {
   return posts;
 }
 
 export function getPost(slug: string): BlogPost | undefined {
   return posts.find((p) => p.slug === slug);
+}
+
+// Redosled klastera kako se prikazuju (po clusterLabels). Kljucevi klastera su
+// REZERVISANI: slug clanka nikada ne sme biti jednak kljucu klastera, jer bi
+// arhiva kategorije (/saveti/<klaster>) zasenila clanak.
+export const clusterKeys: string[] = Object.keys(clusterLabels);
+
+export function isValidCluster(key: string): boolean {
+  return key in clusterLabels;
+}
+
+export function getPostsByCluster(cluster: string): BlogPost[] {
+  return posts.filter((p) => p.cluster === cluster);
+}
+
+// Klaster je "arhiva" samo ako je validan i ima bar jedan clanak.
+export function getClusterKeysWithPosts(): string[] {
+  return clusterKeys.filter((k) => getPostsByCluster(k).length > 0);
 }
 
 export function formatDatum(iso: string): string {

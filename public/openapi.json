@@ -7,7 +7,7 @@
   },
   "servers": [{ "url": "https://novatehservis.com" }],
   "paths": {
-    "/api/agent-contact": {
+    "/api/agent-contact/": {
       "post": {
         "operationId": "submitServiceRequest",
         "summary": "Posalji zahtev za servis u ime vlasnika",

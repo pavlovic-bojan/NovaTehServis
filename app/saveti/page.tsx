@@ -5,7 +5,15 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CtaTraka } from "@/components/sections/CtaTraka";
-import { getAllPosts, clusterLabels, formatDatum } from "@/lib/blog";
+import { PostCard } from "@/components/blog/PostCard";
+import { KategorijeChips } from "@/components/blog/KategorijeChips";
+import {
+  getAllPosts,
+  getClusterKeysWithPosts,
+  getPostsByCluster,
+  clusterLabels,
+  clusterKeys,
+} from "@/lib/blog";
 
 export const metadata: Metadata = pageMeta({
   title: "Saveti i Vodiči o beloj tehnici",
@@ -16,7 +24,13 @@ export const metadata: Metadata = pageMeta({
 
 export default function SavetiPage() {
   const posts = getAllPosts();
-  const [prvi, ...ostali] = posts;
+  const klasteri = getClusterKeysWithPosts();
+
+  // Grupisanje po klasterima u redosledu taksonomije; clanci sa nepoznatim
+  // klasterom padaju u "Ostali saveti" da nijedan ne ispadne iz prikaza.
+  const sekcije = klasteri.map((k) => ({ cluster: k, posts: getPostsByCluster(k) }));
+  const poznati = new Set(clusterKeys);
+  const nekategorisani = posts.filter((p) => !poznati.has(p.cluster));
 
   return (
     <>
@@ -34,6 +48,11 @@ export default function SavetiPage() {
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           Jasni saveti o kvarovima i održavanju kućnih uređaja. Objašnjavamo šta znače simptomi i kada ima smisla popravka, da donesete pravu odluku.
         </p>
+        {klasteri.length > 0 && (
+          <div className="mt-8">
+            <KategorijeChips klasteri={klasteri} />
+          </div>
+        )}
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
@@ -43,47 +62,40 @@ export default function SavetiPage() {
           </p>
         )}
 
-        {prvi && (
-          <Link
-            href={`/saveti/${prvi.slug}`}
-            className="group mb-10 block rounded-2xl border border-border bg-surface p-8 transition-colors hover:border-primary"
-          >
-            <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
-              {prvi.cluster && (
-                <span className="rounded-full bg-primary/15 px-3 py-1 font-semibold text-primary">
-                  {clusterLabels[prvi.cluster] || prvi.cluster}
-                </span>
-              )}
-              <span>{formatDatum(prvi.publishedAt)}</span>
-              <span>{prvi.readingMinutes} min čitanja</span>
-            </div>
-            <h2 className="mt-4 text-2xl font-bold tracking-tight group-hover:text-primary sm:text-3xl">
-              {prvi.title}
-            </h2>
-            <p className="mt-3 max-w-2xl text-muted-foreground">{prvi.description}</p>
-          </Link>
-        )}
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {ostali.map((p) => (
-            <Link
-              key={p.slug}
-              href={`/saveti/${p.slug}`}
-              className="group flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-primary"
-            >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                {p.cluster && (
-                  <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-semibold text-primary">
-                    {clusterLabels[p.cluster] || p.cluster}
+        <div className="flex flex-col gap-14">
+          {sekcije.map(({ cluster, posts: clanci }) => (
+            <section key={cluster} id={cluster} className="scroll-mt-24">
+              <h2 className="mb-6 border-b border-border pb-3">
+                <Link
+                  href={`/saveti/${cluster}`}
+                  className="group inline-flex items-center gap-2 text-2xl font-bold tracking-tight transition-colors hover:text-primary"
+                >
+                  {clusterLabels[cluster] || cluster}
+                  <span aria-hidden className="text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary">
+                    &rarr;
                   </span>
-                )}
-                <span>{p.readingMinutes} min</span>
+                </Link>
+              </h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {clanci.map((p) => (
+                  <PostCard key={p.slug} post={p} />
+                ))}
               </div>
-              <h3 className="mt-3 text-lg font-bold tracking-tight group-hover:text-primary">{p.title}</h3>
-              <p className="mt-2 flex-1 text-sm text-muted-foreground">{p.description}</p>
-              <span className="mt-4 text-xs text-muted-foreground">{formatDatum(p.publishedAt)}</span>
-            </Link>
+            </section>
           ))}
+
+          {nekategorisani.length > 0 && (
+            <section>
+              <h2 className="mb-6 border-b border-border pb-3 text-2xl font-bold tracking-tight">
+                Ostali saveti
+              </h2>
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {nekategorisani.map((p) => (
+                  <PostCard key={p.slug} post={p} />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </section>
 

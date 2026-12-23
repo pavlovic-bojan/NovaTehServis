@@ -3,12 +3,12 @@ main = ".open-next/worker.js"
 compatibility_date = "2026-07-16"
 compatibility_flags = ["nodejs_compat"]
 
-# Sajt ide iskljucivo preko pravog domena (Custom Domain novatehservis.com + www),
-# koji se vezuje u Cloudflare dashboardu. Ne zelimo .workers.dev duplikat koji deli
-# SEO signal sa pravim domenom.
+# PREVIEW: workers_dev je privremeno ukljucen da klijent dobije .workers.dev URL na
+# uvid. Pre povezivanja pravog domena (novatehservis.com) vratiti na false, da
+# .workers.dev ne pravi SEO duplikat pravom domenu.
 # MORA biti pre svih [tabela]: TOML inace ove kljuceve svrsta pod poslednju otvorenu
 # tabelu i wrangler ih ignorise uz WARNING.
-workers_dev = false
+workers_dev = true
 preview_urls = false
 
 [observability]

@@ -6,18 +6,34 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { JsonLd } from "@/components/JsonLd";
 import { PostCover } from "@/components/blog/PostCover";
 import { InArticleCta } from "@/components/blog/InArticleCta";
+import { PostCard } from "@/components/blog/PostCard";
+import { KategorijeChips } from "@/components/blog/KategorijeChips";
 import { CtaTraka } from "@/components/sections/CtaTraka";
 import { site } from "@/lib/site";
 import {
   getAllPosts,
   getPost,
+  getPostsByCluster,
+  getClusterKeysWithPosts,
+  isValidCluster,
   clusterLabels,
+  clusterDescriptions,
   formatDatum,
   splitHtmlAtMiddle,
 } from "@/lib/blog";
 
+// Segment `slug` sluzi dve vrste stranice: pojedinacni clanak i arhivu
+// kategorije (npr. /saveti/kvarovi). Kljucevi klastera su rezervisani: slug
+// clanka nikada ne sme biti jednak kljucu klastera. Kategorija ima prednost.
 export function generateStaticParams() {
-  return getAllPosts().map((p) => ({ slug: p.slug }));
+  return [
+    ...getAllPosts().map((p) => ({ slug: p.slug })),
+    ...getClusterKeysWithPosts().map((k) => ({ slug: k })),
+  ];
+}
+
+function jeArhiva(slug: string): boolean {
+  return isValidCluster(slug) && getPostsByCluster(slug).length > 0;
 }
 
 export async function generateMetadata({
@@ -26,6 +42,16 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+
+  if (jeArhiva(slug)) {
+    const labela = clusterLabels[slug] || slug;
+    return pageMeta({
+      title: `${labela} - Saveti i Vodiči`,
+      description: clusterDescriptions[slug] || `Saveti i vodiči: ${labela}.`,
+      path: `/saveti/${slug}`,
+    });
+  }
+
   const post = getPost(slug);
   if (!post) return {};
   return pageMeta({
@@ -44,6 +70,46 @@ export default async function SavetPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  if (jeArhiva(slug)) {
+    const labela = clusterLabels[slug] || slug;
+    const clanci = getPostsByCluster(slug);
+    const klasteri = getClusterKeysWithPosts();
+    return (
+      <>
+        <JsonLd
+          data={breadcrumbSchema([
+            { name: "Početna", path: "/" },
+            { name: "Saveti i Vodiči", path: "/saveti" },
+            { name: labela, path: `/saveti/${slug}` },
+          ])}
+        />
+        <section className="mx-auto max-w-6xl px-4 pt-12 sm:px-6">
+          <Link href="/saveti" className="text-sm text-muted-foreground transition-colors hover:text-primary">
+            &larr; Nazad na Savete i Vodiče
+          </Link>
+          <h1 className="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">{labela}</h1>
+          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
+            {clusterDescriptions[slug] || `Saveti i vodiči: ${labela}.`}
+          </p>
+          <div className="mt-8">
+            <KategorijeChips klasteri={klasteri} aktivan={slug} />
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {clanci.map((p) => (
+              <PostCard key={p.slug} post={p} />
+            ))}
+          </div>
+        </section>
+
+        <CtaTraka />
+      </>
+    );
+  }
+
   const post = getPost(slug);
   if (!post) notFound();
 
@@ -80,9 +146,12 @@ export default async function SavetPage({
 
         <div className="mt-6 flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           {post.cluster && (
-            <span className="rounded-full bg-primary/15 px-3 py-1 font-semibold text-primary">
+            <Link
+              href={`/saveti/${post.cluster}`}
+              className="rounded-full bg-primary/15 px-3 py-1 font-semibold text-primary transition-colors hover:bg-primary/25"
+            >
               {clusterLabels[post.cluster] || post.cluster}
-            </span>
+            </Link>
           )}
           <span>{formatDatum(post.publishedAt)}</span>
           <span>{post.readingMinutes} min čitanja</span>
